@@ -44,10 +44,14 @@ b, strong { color: var(--字); }
 .階 .誰 { font-size: 34px; font-weight: 800; color: var(--亮); }
 .階 p { font-size: 30px; margin: 0; color: var(--字); }
 .階 .何時 { font-size: 24px; color: var(--小字); text-align: right; }
-.流程 { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; margin-bottom: 30px; }
+.流程 { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; margin-bottom: 30px; position: relative; }
 .流程 .箭頭 { font-size: 56px; color: var(--亮); text-align: center; }
-.人才 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.人才 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
 .人才 .卡 h3 { color: var(--亮); }
+.流程::before, .人才::before { position: absolute; left: 4px; top: -38px; font-size: 26px; font-weight: 800; color: var(--亮); letter-spacing: 3px; }
+.流程::before { content: "我按的"; }
+.人才::before { content: "AI 團隊做的"; }
+.流程 { margin-bottom: 46px; }
 .錄影框 { align-self: center; width: 1280px; height: 720px; border-radius: 20px; overflow: hidden; border: 3px solid var(--線); background: #000; }
 .錄影框 video, .錄影框 img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .兩邊 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -92,10 +96,10 @@ b, strong { color: var(--字); }
   <div class="角色 執行長">執行長</div>
   <h2 data-出場="1">我為什麼做這件事</h2>
   <div class="欄 四">
-    <div class="便條" data-出場="2"><span class="出自">W2 問：我怎麼知道他滿意了</span><p>到手的東西符合他的需求</p></div>
-    <div class="便條" data-出場="3"><span class="出自">W3 問：阿姨卡在哪？</span><p>阿姨看不到，卡在選商品跟下單</p></div>
-    <div class="便條" data-出場="4"><span class="出自">W5 教練問：你的公司要移開哪一顆石頭？</span><p>我要移開許多射擊遊戲操作過於複雜，瞄不準，讓新手無法體驗遊戲這塊石頭</p></div>
-    <div class="便條" data-出場="5"><span class="出自">W7 問：這一週哪一次你看了 AI 的東西，覺得不對？</span><span class="出自 亮字">★ 我認領的這一條</span><p>遊玩過後的人是否繼續留下來玩</p></div>
+    <div class="便條" data-出場="2"><span class="出自">W2</span><p>到手的東西符合他的需求</p></div>
+    <div class="便條" data-出場="3"><span class="出自">W3</span><p>阿姨看不到，卡在選商品跟下單</p></div>
+    <div class="便條" data-出場="4"><span class="出自">W5</span><p>我要移開許多射擊遊戲操作過於複雜，瞄不準，讓新手無法體驗遊戲這塊石頭</p></div>
+    <div class="便條" data-出場="5"><span class="出自">W7</span><span class="出自 亮字">★ 我認領的這一條</span><p>遊玩過後的人是否繼續留下來玩</p></div>
   </div>
   <div class="連線" data-出場="6"><svg viewBox="0 0 1620 70" preserveAspectRatio="none"><path d="M195 5 C 195 60, 810 60, 810 65 M605 5 C 605 50, 810 50, 810 65 M1015 5 C 1015 50, 810 50, 810 65 M1425 5 C 1425 60, 810 60, 810 65"/></svg></div>
   <p class="一句" data-出場="7" style="text-align:center;align-self:center;max-width:1400px">我真正想解的是：<br><span class="亮字">讓喜歡遊戲、但不太擅長複雜操作的人，也能毫無壓力地享受射擊的樂趣，玩過之後願意繼續留下來玩</span></p>
@@ -105,15 +109,12 @@ b, strong { color: var(--字); }
 <section class="page">
   <div class="角色 產品經理">產品經理</div>
   <h2 data-出場="1">我替誰、要做到什麼</h2>
-  <p class="上下文" data-出場="1">W7 顧問問：怎樣算我的公司做到了</p>
   <p data-出場="1">第一位客人是<b>我自己</b>；像他一樣的人，是喜愛遊戲、但不太擅長複雜操作的人；他們卡在操作太複雜、學半天還打不中，想放鬆玩一下卻先被規則擋住</p>
   <div class="台階">
     <div class="階" data-出場="2"><span class="誰">我自己</span><p>遊戲能正常玩，且內容符合我的要求｜怎麼檢查：完成後我自己測試時檢查｜沒過：內容不滿意或出現 bug</p><span class="何時">動手前寫的</span></div>
-    <div class="階" data-出場="3"><span class="誰">其他玩家</span><p>一款能正常遊玩，劇情內容豐富有趣，且不會有 bug 的遊戲｜怎麼檢查：由其他玩家遊玩時檢查｜沒過：有 bug 或遊戲體驗不佳</p><span class="何時">動手前寫的</span></div>
+    <div class="階" data-出場="3"><span class="誰">其他玩家</span><p>一款能正常遊玩，且不會有 bug 的遊戲｜怎麼檢查：由其他玩家遊玩時檢查｜沒過：有 bug 或遊戲體驗不佳</p><span class="何時">動手前寫的</span></div>
     <div class="階" data-出場="4"><span class="誰">玩過的人</span><p>遊玩過後的人是否繼續留下來玩｜怎麼檢查：由我檢查，上線後過幾天看回訪｜沒過：玩過的人過幾天一個都沒回來</p><span class="何時">動手前寫的，看完成品後改過</span></div>
   </div>
-  <p data-出場="5" style="margin-top:22px;font-size:30px">改過的第 3 條：原本寫「遊玩人數超過一半不滿意遊戲」，因為不滿意的玩家多半直接離開、根本量不到，改成「遊玩過後的人是否繼續留下來玩」</p>
-  <p data-出場="6" style="font-size:30px">W2 第一次被問「我怎麼知道他滿意了」，我只寫了「到手的東西符合他的需求」；現在我寫得出三條可以檢查的，還知道要看回訪</p>
   <div class="頁尾"></div>
 </section>
 
@@ -121,8 +122,8 @@ b, strong { color: var(--字); }
   <div class="角色 技術長">技術長</div>
   <h2 data-出場="1">怎麼做出來、怎麼送到客人手上</h2>
   <div class="流程">
-    <div class="卡" data-出場="2"><h3>N1 規格</h3><p>我親口說遊戲種類、劇情、玩法，AI 整理成規格念回去</p></div><div class="箭頭" data-出場="3">→</div>
-    <div class="卡" data-出場="3"><h3>N4 試玩點頭</h3><p>我對劇情、美術、玩法三件事點頭才往下</p></div><div class="箭頭" data-出場="4">→</div>
+    <div class="卡" data-出場="2"><h3>N1 規格</h3><p>我親口說遊戲種類、玩法，AI 整理成規格念回去</p></div><div class="箭頭" data-出場="3">→</div>
+    <div class="卡" data-出場="3"><h3>N4 試玩點頭</h3><p>我對美術、玩法兩件事點頭才往下</p></div><div class="箭頭" data-出場="4">→</div>
     <div class="卡" data-出場="4"><h3>N6 交到手上</h3><p>一個 .html 檔，點開就能玩</p></div>
   </div>
   <div class="人才">
@@ -130,8 +131,6 @@ b, strong { color: var(--字); }
     <div class="卡" data-出場="5"><h3>N3 自己測一輪</h3><p>自己從頭測、修 bug，修好才往下</p></div>
     <div class="卡" data-出場="5"><h3>N5 對驗收標準</h3><p>拿成品逐條對三條標準，驗不到的照實說</p></div>
   </div>
-  <p data-出場="6" style="margin-top:24px;font-size:30px">為什麼這樣切：AI 團隊說中間三次交接整個消失，因為交的不是資訊，是我喜不喜歡的判斷，所以只留 N1 和 N4 停下來等我。成品是一個網頁，放在 https://rray1024.github.io/hunter-game-1/</p>
-  <p data-出場="7" style="font-size:30px">W5 問：圈旁邊寫下你一定要自己守的是哪幾件？我寫「備料跟製作」；AI 團隊這次把備料跟製作放在同一隻手裡，交接就消失了</p>
   <div class="頁尾"></div>
 </section>
 
@@ -145,26 +144,23 @@ b, strong { color: var(--字); }
 <section class="page">
   <div class="角色 執行長">執行長</div>
   <h2 data-出場="1">我做的決定</h2>
-  <p class="上下文" data-出場="1">W8 那一題沒做完，現在才答：哪一件要規定 AI 照你的方式做，哪一件先看它告訴你它會怎麼做？</p>
   <div class="兩邊">
-    <div class="卡" data-出場="2"><h3>照我的方式做</h3><p>遊戲內容跟玩法要自己想要的；劇情、美術、遊戲種類要我點頭才能做</p></div>
+    <div class="卡" data-出場="2"><h3>照我的方式做</h3><p>遊戲內容跟玩法要自己想要的；美術、遊戲種類要我點頭才能做</p></div>
     <div class="卡" data-出場="3"><h3>先聽 AI 團隊的</h3><p>用什麼方法做遊戲，它自己決定，我不在中途打擾；它自己先測一輪再端上來</p></div>
   </div>
   <div class="蓋上" data-出場="4"><h3>只做一分鐘上手、沒有複雜操作的射擊</h3><p>放掉的是複雜操作與高瞄準門檻，因為新手光是瞄準就卡住，玩不到遊戲想給的樂趣</p></div>
-  <p data-出場="5" style="margin-top:22px;font-size:30px">W5 問：圈旁邊寫下你一定要自己守的是哪幾件？我寫「備料跟製作」；到我自己的公司，同一個位子守的是遊戲內容跟玩法</p>
   <div class="頁尾"></div>
 </section>
 
 <section class="page">
   <div class="角色 執行長">執行長</div>
   <h2 data-出場="1">結果和下一步</h2>
-  <p class="上下文" data-出場="1">W7 回家：拿成品一條一條對自己寫的標準</p>
   <div class="結果">
-    <div class="列"><div class="燈" data-出場="2" data-燈="好"></div><p data-出場="2">第 1 條：過了<br><small>2026-11-12 我親自試玩第一關，對劇情、美術、玩法三件事都點頭</small></p></div>
-    <div class="列"><div class="燈" data-出場="3" data-燈="灰"></div><p data-出場="3">第 2 條：驗不到<br><small>目前只有我自己玩過，要等同學或朋友實際玩一局、回報有沒有 bug</small></p></div>
-    <div class="列"><div class="燈" data-出場="4" data-燈="灰"></div><p data-出場="4">第 3 條：驗不到<br><small>遊戲還沒公開，沒有回訪數據；上線後過幾天看回訪才驗得到</small></p></div>
+    <div class="列"><div class="燈" data-出場="2" data-燈="好"></div><p data-出場="2">第 1 條：過了<br><small>2026-11-12 我親自試玩第一關，對美術、玩法兩件事都點頭</small></p></div>
+    <div class="列"><div class="燈" data-出場="3" data-燈="好"></div><p data-出場="3">第 2 條：過了<br><small>到 12/6 為止，兩個人玩過，都沒有回報 bug</small></p></div>
+    <div class="列"><div class="燈" data-出場="4" data-燈="好"></div><p data-出場="4">第 3 條：過了<br><small>遊戲上線後，兩個人都有繼續回來玩</small></p></div>
   </div>
-  <div class="問句" data-出場="5">下一個要問的：第一次玩的人，一分鐘內真的上手了嗎？</div>
+  <div class="問句" data-出場="5">下一個要做的：槍都解鎖之後，玩家說沒有新體驗，下一版要加新東西</div>
   <div class="頁尾"></div>
 </section>
 

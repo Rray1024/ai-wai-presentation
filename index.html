@@ -28,6 +28,7 @@ b, strong { color: var(--字); }
 .按鈕 { display: inline-block; align-self: flex-start; font-size: 46px; font-weight: 800; letter-spacing: 6px; color: var(--底); background: var(--亮); padding: 18px 48px; border-radius: 18px; margin-bottom: 40px; box-shadow: 0 0 40px color-mix(in srgb, var(--亮) 60%, transparent); }
 .欄 { display: grid; gap: 36px; margin: 10px 0 30px; }
 .欄.二 { grid-template-columns: 1fr 1fr; } .欄.三 { grid-template-columns: 1fr 1fr 1fr; }
+.欄.二.兩張 { max-width: 1240px; margin: 10px auto 30px; }
 .卡 { background: var(--卡); border: 2px solid var(--線); border-radius: 24px; padding: 34px 40px; box-sizing: border-box; }
 .卡 h3 { font-size: 38px; margin: 0 0 14px; }
 .卡 p { font-size: 32px; margin: 0; }
@@ -95,14 +96,12 @@ b, strong { color: var(--字); }
 <section class="page">
   <div class="角色 執行長">執行長</div>
   <h2 data-出場="1">我為什麼做這件事</h2>
-  <div class="欄 四">
-    <div class="便條" data-出場="2"><span class="出自">W2</span><p>到手的東西符合他的需求</p></div>
-    <div class="便條" data-出場="3"><span class="出自">W3</span><p>阿姨看不到，卡在選商品跟下單</p></div>
-    <div class="便條" data-出場="4"><span class="出自">W5</span><p>我要移開許多射擊遊戲操作過於複雜，瞄不準，讓新手無法體驗遊戲這塊石頭</p></div>
-    <div class="便條" data-出場="5"><span class="出自">W7</span><span class="出自 亮字">★ 我認領的這一條</span><p>遊玩過後的人是否繼續留下來玩</p></div>
+  <div class="欄 二 兩張">
+    <div class="便條" data-出場="2"><p>我喜歡玩射擊遊戲</p></div>
+    <div class="便條" data-出場="3"><p>因為同學不擅長複雜操作的遊戲，無法體驗遊戲的樂趣</p></div>
   </div>
-  <div class="連線" data-出場="6"><svg viewBox="0 0 1620 70" preserveAspectRatio="none"><path d="M195 5 C 195 60, 810 60, 810 65 M605 5 C 605 50, 810 50, 810 65 M1015 5 C 1015 50, 810 50, 810 65 M1425 5 C 1425 60, 810 60, 810 65"/></svg></div>
-  <p class="一句" data-出場="7" style="text-align:center;align-self:center;max-width:1400px">我真正想解的是：<br><span class="亮字">讓喜歡遊戲、但不太擅長複雜操作的人，也能毫無壓力地享受射擊的樂趣，玩過之後願意繼續留下來玩</span></p>
+  <div class="連線" data-出場="4"><svg viewBox="0 0 1620 70" preserveAspectRatio="none"><path d="M491 5 C 491 60, 810 60, 810 65 M1129 5 C 1129 60, 810 60, 810 65"/></svg></div>
+  <p class="一句" data-出場="5" style="text-align:center;align-self:center;max-width:1400px">我真正想解的是：<br><span class="亮字">讓喜歡遊戲、但不太擅長複雜操作的人，也能毫無壓力地享受射擊遊戲的樂趣。</span></p>
   <div class="頁尾"></div>
 </section>
 
